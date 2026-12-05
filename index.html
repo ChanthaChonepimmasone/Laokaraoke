@@ -1,326 +1,569 @@
 <!DOCTYPE html>
 <html lang="lo">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ແບຣນເສື້ອຂອງຂ້ອຍ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F2F3F5;--surface:#FFFFFF;--ink:#1B2A4A;--muted:#5B6578;--accent:#E8A317;--accent-ink:#1B2A4A;--line:#D9DCE3;--thread:#B3261E;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1626;--surface:#17213A;--ink:#EEF1F7;--muted:#9AA6BF;--line:#2A3757;--accent:#F0B232;--accent-ink:#0F1626}}
-:root[data-theme="dark"]{--bg:#0F1626;--surface:#17213A;--ink:#EEF1F7;--muted:#9AA6BF;--line:#2A3757;--accent:#F0B232;--accent-ink:#0F1626}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Lao",system-ui,sans-serif;line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-family:"Archivo Black",sans-serif;font-size:22px;letter-spacing:.5px;text-decoration:none}
-nav{display:flex;gap:20px;align-items:center;font-weight:600}
-nav a{text-decoration:none}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:40px 0 56px}
-.hero h1{font-family:"Archivo Black","Noto Sans Lao",sans-serif;font-size:clamp(44px,9vw,96px);line-height:.95;margin:0 0 20px;letter-spacing:-1px}
-.hero p{font-size:18px;color:var(--muted);max-width:44ch;margin:0 0 28px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;padding:14px 26px;border-radius:6px;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
-.hero-art{background:var(--ink);border-radius:8px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art::after{content:"";position:absolute;left:0;right:0;bottom:22%;height:6px;background:var(--thread)}
-.hero-art svg{width:68%}
-h2{font-family:"Archivo Black","Noto Sans Lao",sans-serif;font-size:32px;margin:0 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{display:grid;place-items:center;padding:22px;background:var(--bg)}
-.thumb svg{width:70%}
-.info{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.info h3{margin:0;font-size:17px}
-.price{font-weight:800;color:var(--ink)}
-.row{display:flex;gap:8px;margin-top:auto}
-select{flex:0 0 72px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;padding:8px}
-a.add{display:grid;place-items:center;text-decoration:none}
-.add{flex:1;background:var(--ink);color:var(--bg);border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;padding:8px}
-.about{padding:64px 0}
-.about p{max-width:60ch;color:var(--muted);font-size:17px}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.empty{color:var(--muted)}
-.close{align-self:flex-end;background:none;border:0;font-size:28px;color:var(--ink);cursor:pointer;line-height:1}
-@media(max-width:760px){
-.wrap{padding:0 14px}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;padding:12px 0}
-.hero{grid-template-columns:1fr;padding:8px 0 32px;gap:20px}
-.hero-art{order:-1;aspect-ratio:16/10}
-.hero h1{font-size:clamp(40px,13vw,56px)}
-.hero p{font-size:16px}
-.hero .btn{display:block;text-align:center;padding:16px}
-nav a.hide{display:none}
-h2{font-size:26px}
-.grid{grid-template-columns:repeat(2,1fr);gap:12px}
-.thumb{padding:14px}
-.info{padding:12px}
-.info h3{font-size:15px}
-.row{flex-direction:column}
-select{flex:none;width:100%;min-height:44px;font-size:16px}
-.add{min-height:44px}
-.close{min-height:44px;min-width:44px}
-.about{padding:40px 0}
-footer{flex-direction:column}
-}
-button.thumb{border:0;width:100%;cursor:pointer;position:relative;font:inherit}
-.zoom{position:absolute;bottom:8px;right:8px;font-size:12px;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:999px}
-#viewer{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px))}
-#viewer.open{display:flex}
-.vhead{display:flex;align-items:center;gap:12px;padding:0 16px}
-.vhead h3{margin:0;font-size:18px;flex:1}
-.rail{position:relative;margin-top:28px;flex:1;display:flex;flex-direction:column;min-height:0}
-.rail::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--ink);border-radius:3px;z-index:2}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
-.track::-webkit-scrollbar{display:none}
-.track::before,.track::after{content:'';flex:0 0 max(11%,calc((100% - 380px)/2))}
-.slide{flex:0 0 min(78%,380px);scroll-snap-align:center;padding-top:4px;display:flex;justify-content:center;align-items:flex-start}
-.hang{width:100%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transform:rotate(var(--tilt,0deg));transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
-.hanger{width:96px;height:42px;margin-bottom:-4px;color:var(--ink);position:relative;z-index:1}
-.pic{background:var(--surface);border:1px solid var(--line);border-radius:8px;width:100%;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;user-select:none}
-.pic svg{max-height:100%;pointer-events:none}
-.cap{margin-top:12px;font-weight:600;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hang{transition:none}}
-a.add{background:var(--accent);color:var(--accent-ink);font-weight:800}
-#admin{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-#admin[hidden]{display:none}
-.ahead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.ahead h2{margin:0;font-size:22px}
-.abody{flex:1;overflow:auto;padding:16px;max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.abody h3{margin:8px 0 0}
-#admin label{display:flex;flex-direction:column;gap:4px;font-weight:600}
-#admin input:not([type=color]):not([type=file]){border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;padding:10px;min-height:44px;width:100%}
-.arow{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr 120px 52px auto;gap:8px;align-items:center}
-.ac{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px}
-.aimgs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#admin .aimg{aspect-ratio:1;border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;font-size:12px;text-align:center;color:var(--muted);cursor:pointer;overflow:hidden;font-weight:400}
-.aimg img{width:100%;height:100%;object-fit:cover}
-.ad{background:none;border:1px solid var(--thread);color:var(--thread);border-radius:6px;min-height:44px;padding:0 10px;font:inherit;cursor:pointer}
-#aadd{border:1px dashed var(--ink);background:none;color:var(--ink);border-radius:8px;min-height:48px;font:inherit;font-weight:600;cursor:pointer}
-.afoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-#amsg{color:var(--muted);font-size:14px}
-@media(max-width:560px){.arow{grid-template-columns:1fr 1fr}.an{grid-column:1/-1}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ຮ້ານຂາຍເສື້ອ & ແບຣນຂອງຂ້ອຍ</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #111827;
+      --danger: #dc2626;
+      --accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .btn:hover { background: #f9fafb; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input[type="color"] {
+      width: 54px;
+      height: 40px;
+      padding: 2px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .product-edit-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+    .product-row {
+      display: grid;
+      grid-template-columns: 1fr 140px 64px auto;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 700px) {
+      .product-row { grid-template-columns: 1fr 1fr; }
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .thumb-box {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      aspect-ratio: 1 / 1;
+    }
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .shop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .shop-img-wrap {
+      aspect-ratio: 1 / 1;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .shop-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shop-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .color-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .wa-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="shirt" viewBox="0 0 200 200"><path d="M70 20 L30 40 L10 82 L42 98 L52 80 L52 178 L148 178 L148 80 L158 98 L190 82 L170 40 L130 20 C124 36 112 42 100 42 C88 42 76 36 70 20Z" fill="currentColor" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-linejoin="round"/></symbol>
-</svg>
+  <header>
+    <div class="header-inner">
+      <h1 class="brand-title" id="headerBrand">ກຳລັງໂຫຼດ...</h1>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="toggleModeBtn">ໂໝດແກ້ໄຂ (Admin)</button>
+        <button class="btn btn-accent" id="downloadJsonBtn">ດາວໂຫຼດ products.json</button>
+      </div>
+    </div>
+  </header>
 
-<div class="wrap">
-<header>
-<a class="logo" href="#top">YOUR BRAND</a>
+  <main class="container">
+    <!-- ສ່ວນແກ້ໄຂສຳລັບເຈົ້າຂອງຮ້ານ -->
+    <section id="adminSection" class="panel hidden">
+      <h2>ຕັ້ງຄ່າຮ້ານ ແລະ ສິນຄ້າ</h2>
+      <p class="hint">
+        ໝາຍເຫດ: ເມື່ອແກ້ໄຂແລ້ວ ໃຫ້ກົດ <strong>"ດາວໂຫຼດ products.json"</strong> ແລ້ວນຳໄປອັບໂຫຼດທັບໄຟລ໌ <code>products.json</code> ໃນ GitHub Repository ເພື່ອໃຫ້ຄົນອື່ນເຫັນຮູບພາບ ແລະ ຂໍ້ມູນໃໝ່ໄດ້ທົ່ວໂລກ.
+      </p>
 
-</header>
+      <div class="field">
+        <label for="brandInput">ຊື່ແບຣນ</label>
+        <input type="text" id="brandInput" placeholder="ຕົວຢ່າງ: ແບຣນເສື້ອຂອງຂ້ອຍ" />
+      </div>
 
-<section id="shop" style="padding-bottom:40px">
-<h2>ເສື້ອທັງໝົດ</h2>
-<div class="grid" id="grid"></div>
-</section>
+      <div class="field">
+        <label for="phoneInput">ເບີ WhatsApp (ມີ 856 ນຳໜ້າ)</label>
+        <input type="text" id="phoneInput" placeholder="8562029988148" />
+      </div>
 
-<section class="about" id="about">
-<h2>ກ່ຽວກັບເຮົາ</h2>
-<p>ແທນທີ່ຂໍ້ຄວາມນີ້ດ້ວຍເລື່ອງຂອງແບຣນເຈົ້າ: ເລີ່ມຕົ້ນແນວໃດ, ແຮງບັນດານໃຈມາຈາກໃສ, ແລະເຮັດໄມ່ເສື້ອຂອງເຈົ້າຈຶ່ງແຕກຕ່າງ.</p>
-</section>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin: 18px 0 10px;">
+        <h3 style="margin:0;">ສິນຄ້າທັງໝົດ (<span id="productCount">0</span>)</h3>
+        <button class="btn btn-primary" id="addProductBtn">+ ເພີ່ມສິນຄ້າ</button>
+      </div>
 
-<footer>
-<span>© <b id="fbrand">YOUR BRAND</b> ວຽງຈັນ, ລາວ</span>
-<span>ສັ່ງຊື້ທາງ WhatsApp: <b id="fphone">+856 20 2998 8148</b></span>
-<a href="#admin" style="color:inherit;opacity:.6;font-size:13px">ຫຼັງບ້ານ</a>
-</footer>
-</div>
+      <div id="adminProductsList"></div>
+    </section>
 
-<div id="viewer" role="dialog" aria-modal="true" aria-label="ຮູບສິນຄ້າ"><div class="vhead"><h3 id="vtitle"></h3><span id="vcount" class="empty"></span><button class="close" id="vclose" aria-label="ປິດ">×</button></div><div class="rail"><div class="track" id="track"></div></div></div>
+    <!-- ສ່ວນສະແດງໜ້າຮ້ານໃຫ້ລູກຄ້າເບິ່ງ -->
+    <section id="shopSection">
+      <div id="shopGrid" class="shop-grid"></div>
+    </section>
+  </main>
 
-
-
-<script>
-let PHONE="8562029988148",BRAND="YOUR BRAND";
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let products=[
-{n:"ເສື້ອຍືດ ສີດຳ",p:120000,c:"#1d1d22"},
-{n:"ເສື້ອຍືດ ສີຂາວ",p:120000,c:"#F4F4F1"},
-{n:"ເສື້ອຍືດ ສີຄາມ",p:130000,c:"#2A3F73"},
-{n:"ເສື້ອຍືດ ສີແດງ",p:130000,c:"#B3261E"},
-{n:"ເສື້ອໂປໂລ ສີຂຽວ",p:180000,c:"#2F6B4F"},
-{n:"ເສື້ອເຊີດ ສີເທົາ",p:210000,c:"#8A8F9A"}
-];
-const fmt=n=>n.toLocaleString("en-US")+" ₭";
-const $=id=>document.getElementById(id);
-function build(){$("grid").innerHTML=products.map((x,i)=>`<article class="card"><button class="thumb" data-v="${i}" aria-label="ເບິ່ງຮູບ ${x.n}" style="color:${x.c}">${x.images&&x.images[0]?`<img src="${esc(x.images[0])}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px">`:`<svg viewBox="0 0 200 200"><use href="#shirt"/></svg>`}<span class="zoom">ກົດເບິ່ງຮູບ</span></button><div class="info"><h3>${x.n}</h3><div class="price">${fmt(x.p)}</div><div class="row"><select id="s${i}" aria-label="ຂະໜາດ"><option>S</option><option selected>M</option><option>L</option><option>XL</option></select><a class="add" id="o${i}" target="_blank" rel="noopener" href="#">ສັ່ງຊື້</a></div></div></article>`).join("");
-function orderLink(i){const x=products[i];const msg="ສະບາຍດີ ຂໍສັ່ງຊື້:\n- "+x.n+" (ໄຊສ໌ "+$("s"+i).value+") "+fmt(x.p);return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg)}
-products.forEach((_,i)=>{const s=$("s"+i),a=$("o"+i);const u=()=>{a.href=orderLink(i)};s.onchange=u;u()});}
-build();
-const BODY='M70 20 L30 40 L10 82 L42 98 L52 80 L52 178 L148 178 L148 80 L158 98 L190 82 L170 40 L130 20 C124 36 112 42 100 42 C88 42 76 36 70 20Z';
-const CAPS=['ດ້ານໜ້າ','ດ້ານຫຼັງ','ເນື້ອຜ້າ ແລະປ້າຍ','ລາຍພິມ'];
-const HG=`<svg class='hanger' viewBox='0 0 120 50' aria-hidden='true'><path d='M60 0 L60 8 C72 8 72 20 62 24 L60 30 M60 30 L8 46 L112 46 Z' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
-function pic(k,c,id){
-  const sh=`<path d='${BODY}' fill='${c}' stroke='rgba(0,0,0,.2)' stroke-width='2' stroke-linejoin='round'/>`;
-  if(k==0)return `<svg viewBox='0 0 200 200' width='82%'>${sh}</svg>`;
-  if(k==1)return `<svg viewBox='0 0 200 200' width='82%'>${sh}<path d='M70 20 C76 27 88 29 100 29 C112 29 124 27 130 20 C124 36 112 42 100 42 C88 42 76 36 70 20Z' fill='${c}'/><path d='M70 20 C76 27 88 29 100 29 C112 29 124 27 130 20' fill='none' stroke='rgba(0,0,0,.2)' stroke-width='2'/></svg>`;
-  if(k==2)return `<svg viewBox='0 0 200 250' width='100%' height='100%' preserveAspectRatio='xMidYMid slice'><defs><pattern id='w${id}' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='6' height='6' fill='${c}'/><line x1='0' y1='0' x2='0' y2='6' stroke='rgba(128,128,128,.3)' stroke-width='2'/></pattern></defs><rect width='200' height='250' fill='url(#w${id})'/><rect x='50' y='95' width='100' height='56' rx='3' fill='#F2F3F5'/><line x1='50' y1='95' x2='150' y2='95' stroke='#B3261E' stroke-width='3'/><text x='100' y='128' text-anchor='middle' font-family='Archivo Black,sans-serif' font-size='13' fill='#1B2A4A'>YOUR BRAND</text></svg>`;
-  return `<svg viewBox='0 0 200 200' width='82%'>${sh}<circle cx='100' cy='95' r='22' fill='#E8A317'/><text x='100' y='102' text-anchor='middle' font-family='Archivo Black,sans-serif' font-size='18' fill='#1B2A4A'>YB</text></svg>`;
-}
-const track=$('track');let last=0,tm;
-function tilt(v){document.querySelectorAll('.hang').forEach(h=>h.style.setProperty('--tilt',v+'deg'))}
-function openViewer(i){
-  $('vtitle').textContent=products[i].n;
-  track.innerHTML=CAPS.map((cp,k)=>`<div class='slide'><div class='hang'>${HG}<div class='pic'>${products[i].images&&products[i].images[k]?`<img src='${esc(products[i].images[k])}' alt='' style='width:100%;height:100%;object-fit:cover'>`:pic(k,products[i].c,i)}</div><div class='cap'>${cp}</div></div></div>`).join('');
-  track.scrollLeft=0;last=0;$('vcount').textContent='1 / 4';
-  $('viewer').classList.add('open');document.body.style.overflow='hidden';$('vclose').focus();
-}
-function closeViewer(){$('viewer').classList.remove('open');document.body.style.overflow=''}
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)openViewer(+b.dataset.v)});
-$('vclose').onclick=closeViewer;
-addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer()});
-track.addEventListener('scroll',()=>{
-  const d=track.scrollLeft-last;last=track.scrollLeft;
-  tilt(Math.max(-9,Math.min(9,-d*0.5)));
-  clearTimeout(tm);tm=setTimeout(()=>tilt(0),90);
-  const s=track.querySelector('.slide');
-  if(s)$('vcount').textContent=(Math.min(4,Math.round(track.scrollLeft/s.offsetWidth)+1))+' / 4';
-});
-let down=false,sx=0,sl=0;
-track.addEventListener('mousedown',e=>{down=true;sx=e.pageX;sl=track.scrollLeft;track.style.scrollSnapType='none';track.style.cursor='grabbing'});
-addEventListener('mouseup',()=>{if(down){down=false;track.style.scrollSnapType='x mandatory';track.style.cursor=''}});
-track.addEventListener('mousemove',e=>{if(down)track.scrollLeft=sl-(e.pageX-sx)});
-
-function applyData(d){
-  products=d.products;PHONE=d.phone||PHONE;BRAND=d.brand||BRAND;
-  document.querySelector('.logo').textContent=BRAND;document.title=BRAND;
-  $('fbrand').textContent=BRAND;$('fphone').textContent='+'+PHONE;build();
-}
-const STORAGE_KEY='my_brand_store_v1';
-function loadLocal(){
-  try{
-    const raw=localStorage.getItem(STORAGE_KEY);
-    if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.products))return d;}
-  }catch(e){}
-  return null;
-}
-const cachedLocal=loadLocal();
-if(cachedLocal)applyData(cachedLocal);
-fetch('products.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
-  if(d&&Array.isArray(d.products)&&!cachedLocal)applyData(d);
-}).catch(()=>{});
-async function cap(n){try{return window.claude?await claude.use(n):null}catch(e){return null}}
-const adm=document.createElement('div');adm.id='admin';adm.hidden=true;document.body.appendChild(adm);
-let draft=null;
-const msg=t=>{const m=$('amsg');if(m)m.textContent=t};
-const HASH='cc54b18b93a4df94ae81eab38ad687c39904a155bd1d82cad90f48613aee2114';
-let unlocked=false;try{unlocked=sessionStorage.getItem('adm')==='1'}catch(e){}
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function login(){adm.innerHTML=`<div class='ahead'><h2>ເຂົ້າສູ່ລະບົບຫຼັງບ້ານ</h2><a href='#top'>ກັບໄປໜ້າຮ້ານ</a></div><div class='abody'><label>ລະຫັດຜ່ານ<input id='apw' type='password' autocomplete='current-password'></label><button id='alogin' class='btn'>ເຂົ້າສູ່ລະບົບ</button><span id='amsg'></span></div>`;const f=$('apw');if(f)f.focus()}
-async function tryLogin(){
-  let ok=false;
-  try{ok=(await sha($('apw').value))===HASH}catch(e){msg('ເບຣາວເຊີນີ້ບໍ່ຮອງຮັບການກວດລະຫັດ');return}
-  if(ok){unlocked=true;try{sessionStorage.setItem('adm','1')}catch(e){}route()}
-  else{msg('ລະຫັດຜ່ານບໍ່ຖືກ ລອງໃໝ່ອີກຄັ້ງ');$('apw').value=''}
-}
-adm.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='apw')tryLogin()});
-function route(){const on=location.hash==='#admin';adm.hidden=!on;document.body.style.overflow=on?'hidden':'';if(on){if(!unlocked){login();return}draft=JSON.parse(JSON.stringify({brand:BRAND,phone:PHONE,products}));draw()}}
-function draw(){
-  adm.innerHTML=`<div class='ahead'><h2>ຫຼັງບ້ານ</h2><a href='#top'>ກັບໄປໜ້າຮ້ານ</a></div><div class='abody'>
-<label>ຊື່ແບຣນ<input id='abrand' value='${esc(draft.brand)}'></label>
-<label>ເບີ WhatsApp (ມີ 856 ນຳໜ້າ)<input id='aphone' inputmode='numeric' value='${esc(draft.phone)}'></label>
-<h3>ເສື້ອທັງໝົດ (${draft.products.length})</h3>
-${draft.products.map((p,i)=>`<div class='arow' data-i='${i}'><input class='an' value='${esc(p.n)}' placeholder='ຊື່ເສື້ອ'><input class='ap' inputmode='numeric' value='${p.p}' aria-label='ລາຄາ'><input class='ac' type='color' value='${esc(p.c)}' aria-label='ສີ'><button class='ad'>ລຶບ</button><div class='aimgs'>${[0,1,2,3].map(k=>`<label class='aimg'>${p.images&&p.images[k]?`<img src='${esc(p.images[k])}' alt=''>`:CAPS[k]}<input type='file' accept='image/*' data-k='${k}' hidden></label>`).join('')}</div></div>`).join('')}
-<button id='aadd'>+ ເພີ່ມເສື້ອ</button></div>
-<div class='afoot'><span id='amsg'></span><div style='display:flex;gap:8px;flex-wrap:wrap'><button type='button' id='aexport' class='btn' style='background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:10px 16px'>ດາວໂຫຼດ products.json</button><button id='asave' class='btn'>ບັນທຶກ ແລະເຜີຍແຜ່</button></div></div>`;
-}
-adm.addEventListener('input',e=>{
-  const t=e.target,r=t.closest('.arow');
-  if(r){const p=draft.products[+r.dataset.i];if(t.classList.contains('an'))p.n=t.value;if(t.classList.contains('ap'))p.p=+t.value.replace(/\D/g,'')||0;if(t.classList.contains('ac'))p.c=t.value}
-  else if(t.id==='abrand')draft.brand=t.value;else if(t.id==='aphone')draft.phone=t.value.replace(/\D/g,'');
-});
-adm.addEventListener('click',e=>{
-  const t=e.target;
-  if(t.classList.contains('ad')){if(t.dataset.sure){draft.products.splice(+t.closest('.arow').dataset.i,1);draw()}else{t.dataset.sure=1;t.textContent='ກົດອີກຄັ້ງເພື່ອລຶບ'}}
-  else if(t.id==='aadd'){draft.products.push({n:'ເສື້ອໃໝ່',p:100000,c:'#1B2A4A',images:[]});draw()}
-  else if(t.id==='aexport'){downloadJson();}
-  else if(t.id==='asave')save();
-  else if(t.id==='alogin')tryLogin();
-});
-function fileToCompressedDataUrl(file,maxDim=900,quality=0.82){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onerror=()=>reject(new Error('read_error'));
-    reader.onload=()=>{
-      const img=new Image();
-      img.onload=()=>{
-        let w=img.width,h=img.height;
-        if(w>maxDim||h>maxDim){
-          if(w>=h){h=Math.round(h*(maxDim/w));w=maxDim;}
-          else{w=Math.round(w*(maxDim/h));h=maxDim;}
-        }
-        const canvas=document.createElement('canvas');
-        canvas.width=w;canvas.height=h;
-        const ctx=canvas.getContext('2d');
-        ctx.drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',quality));
-      };
-      img.onerror=()=>reject(new Error('img_error'));
-      img.src=reader.result;
+  <script>
+    const DEFAULT_DATA = {
+      brand: "ແບຣນເສື້ອຂອງຂ້ອຍ",
+      phone: "8562029988148",
+      products: []
     };
-    reader.readAsDataURL(file);
-  });
-}
-adm.addEventListener('change',async e=>{
-  const t=e.target;if(t.type!=='file'||!t.files[0])return;
-  const p=draft.products[+t.closest('.arow').dataset.i],k=+t.dataset.k;
-  msg('ກຳລັງອັບໂຫຼດຮູບ...');
-  try{
-    const a=await cap('assets');
-    let imgUrl='';
-    if(a){
-      const u=await a.upload(t.files[0]);
-      imgUrl=u.url;
-    }else{
-      imgUrl=await fileToCompressedDataUrl(t.files[0]);
+
+    let state = structuredClone(DEFAULT_DATA);
+    let isAdmin = false;
+
+    const el = {
+      headerBrand: document.getElementById("headerBrand"),
+      toggleModeBtn: document.getElementById("toggleModeBtn"),
+      downloadJsonBtn: document.getElementById("downloadJsonBtn"),
+      adminSection: document.getElementById("adminSection"),
+      shopSection: document.getElementById("shopSection"),
+      brandInput: document.getElementById("brandInput"),
+      phoneInput: document.getElementById("phoneInput"),
+      productCount: document.getElementById("productCount"),
+      addProductBtn: document.getElementById("addProductBtn"),
+      adminProductsList: document.getElementById("adminProductsList"),
+      shopGrid: document.getElementById("shopGrid")
+    };
+
+    // ກວດສອບວ່າ URL ຂອງຮູບປອດໄພສຳລັບຄົນອື່ນເບິ່ງບໍ່ (ບໍ່ແມ່ນ /_blob/ ຫຼື blob:)
+    function sanitizeImageUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const trimmed = url.trim();
+      if (trimmed.startsWith("/_blob/") || trimmed.startsWith("blob:")) {
+        return "";
+      }
+      return trimmed;
     }
-    p.images=p.images||[];
-    p.images[k]=imgUrl;
-    draw();
-    msg('ອັບໂຫຼດຮູບແລ້ວ ຢ່າລືມກົດບັນທຶກ');
-  }catch(err){
-    msg('ອັບໂຫຼດຮູບບໍ່ສຳເລັດ');
-  }
-});
-function downloadJson(){
-  const payload=JSON.stringify({brand:draft.brand,phone:draft.phone,products:draft.products},null,2);
-  const blob=new Blob([payload],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');
-  link.href=url;
-  link.download='products.json';
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  msg('ດາວໂຫຼດ products.json ແລ້ວ');
-}
-async function save(){
-  msg('ກຳລັງບັນທຶກ...');
-  const payloadObj={brand:draft.brand,phone:draft.phone,products:draft.products};
-  const data=JSON.stringify(payloadObj);
-  try{localStorage.setItem(STORAGE_KEY,data);}catch(e){msg('ບັນທຶກໃນເບຣາວເຊີບໍ່ໄດ້ (ຮູບອາດໃຫຍ່ເກີນໄປ)');return;}
-  applyData(JSON.parse(data));
-  const a=await cap('artifact');
-  if(!a){
-    msg('ບັນທຶກລົງເບຣາວເຊີແລ້ວ (ສາມາດກົດດາວໂຫຼດ products.json ເພື່ອເກັບໄວ້ໄດ້)');
-    return;
-  }
-  try{
-    await a.publish({'products.json':data});
-    msg('ບັນທຶກແລ້ວ ລູກຄ້າເຫັນການປ່ຽນແປງທັນທີ');
-  }catch(err){
-    msg('ບັນທຶກລົງເບຣາວເຊີແລ້ວ ('+(err.code||'local')+')');
-  }
-}
-addEventListener('hashchange',route);route();
-</script>
+
+    // ປັບຂະໜາດ ແລະ ບີບອັດຮູບເປັນ Base64 JPEG ເພື່ອບໍ່ໃຫ້ໄຟລ໌ JSON ໃຫຍ່ເກີນໄປ
+    function fileToCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadInitialData() {
+      try {
+        const res = await fetch("./products.json?t=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          state = {
+            brand: json.brand || DEFAULT_DATA.brand,
+            phone: json.phone || DEFAULT_DATA.phone,
+            products: Array.isArray(json.products)
+              ? json.products.map((p) => ({
+                  n: p.n || "ສິນຄ້າໃໝ່",
+                  p: Number(p.p) || 0,
+                  c: p.c || "#1d1d22",
+                  images: Array.isArray(p.images)
+                    ? p.images.map(sanitizeImageUrl).filter(Boolean)
+                    : []
+                }))
+              : []
+          };
+        }
+      } catch (err) {
+        console.warn("ໂຫຼດ products.json ບໍ່ໄດ້, ໃຊ້ຄ່າເລີ່ມຕົ້ນ:", err);
+      }
+      render();
+    }
+
+    function formatPrice(num) {
+      return Number(num || 0).toLocaleString("en-US") + " ກີບ";
+    }
+
+    function render() {
+      el.headerBrand.textContent = state.brand || "ຮ້ານຄ້າ";
+      document.title = state.brand || "ຮ້ານຄ້າ";
+
+      el.brandInput.value = state.brand;
+      el.phoneInput.value = state.phone;
+      el.productCount.textContent = state.products.length;
+
+      el.adminSection.classList.toggle("hidden", !isAdmin);
+      el.shopSection.classList.toggle("hidden", isAdmin);
+      el.toggleModeBtn.textContent = isAdmin ? "ກັບໄປໜ້າຮ້ານ" : "ໂໝດແກ້ໄຂ (Admin)";
+
+      if (isAdmin) {
+        renderAdminProducts();
+      } else {
+        renderShopProducts();
+      }
+    }
+
+    function renderAdminProducts() {
+      el.adminProductsList.innerHTML = "";
+      state.products.forEach((prod, idx) => {
+        const card = document.createElement("div");
+        card.className = "product-edit-card";
+
+        const row = document.createElement("div");
+        row.className = "product-row";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.value = prod.n;
+        nameInput.placeholder = "ຊື່ສິນຄ້າ";
+        nameInput.addEventListener("input", (e) => {
+          state.products[idx].n = e.target.value;
+        });
+
+        const priceInput = document.createElement("input");
+        priceInput.type = "number";
+        priceInput.value = prod.p;
+        priceInput.placeholder = "ລາຄາ";
+        priceInput.addEventListener("input", (e) => {
+          state.products[idx].p = Number(e.target.value) || 0;
+        });
+
+        const colorInput = document.createElement("input");
+        colorInput.type = "color";
+        colorInput.value = prod.c || "#1d1d22";
+        colorInput.addEventListener("input", (e) => {
+          state.products[idx].c = e.target.value;
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-danger";
+        delBtn.textContent = "ລົບ";
+        delBtn.addEventListener("click", () => {
+          state.products.splice(idx, 1);
+          render();
+        });
+
+        row.append(nameInput, priceInput, colorInput, delBtn);
+
+        const uploadLabel = document.createElement("label");
+        uploadLabel.textContent = "ເພີ່ມຮູບພາບສິນຄ້າ (ເລືອກໄດ້ຫຼາຍຮູບ):";
+        uploadLabel.style.marginTop = "8px";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.multiple = true;
+        fileInput.addEventListener("change", async (e) => {
+          const files = Array.from(e.target.files || []);
+          for (const file of files) {
+            try {
+              const dataUrl = await fileToCompressedDataUrl(file);
+              state.products[idx].images.push(dataUrl);
+            } catch (err) {
+              console.error("ແປງຮູບບໍ່ສຳເລັດ:", err);
+            }
+          }
+          renderAdminProducts();
+        });
+
+        const thumbs = document.createElement("div");
+        thumbs.className = "thumbs";
+
+        (prod.images || []).forEach((imgSrc, imgIdx) => {
+          const box = document.createElement("div");
+          box.className = "thumb-box";
+
+          const img = document.createElement("img");
+          img.src = imgSrc;
+          img.alt = prod.n;
+
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "thumb-del";
+          rmBtn.textContent = "✕";
+          rmBtn.addEventListener("click", () => {
+            state.products[idx].images.splice(imgIdx, 1);
+            renderAdminProducts();
+          });
+
+          box.append(img, rmBtn);
+          thumbs.appendChild(box);
+        });
+
+        card.append(row, uploadLabel, fileInput, thumbs);
+        el.adminProductsList.appendChild(card);
+      });
+    }
+
+    function renderShopProducts() {
+      el.shopGrid.innerHTML = "";
+      if (!state.products.length) {
+        el.shopGrid.innerHTML = `<p class="hint">ຍັງບໍ່ມີສິນຄ້າໃນລະບົບ</p>`;
+        return;
+      }
+
+      const cleanPhone = String(state.phone || "").replace(/\D/g, "");
+
+      state.products.forEach((prod) => {
+        const card = document.createElement("div");
+        card.className = "shop-card";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "shop-img-wrap";
+
+        const validImgs = (prod.images || []).map(sanitizeImageUrl).filter(Boolean);
+        if (validImgs.length > 0) {
+          const img = document.createElement("img");
+          img.src = validImgs[0];
+          img.alt = prod.n;
+          imgWrap.appendChild(img);
+        } else {
+          imgWrap.innerHTML = `<span class="hint">ຍັງບໍ່ມີຮູບພາບ</span>`;
+        }
+
+        const body = document.createElement("div");
+        body.className = "shop-body";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escapeHtml(prod.n)}</div>
+          <div style="margin-bottom:6px;">
+            <span class="color-dot" style="background:${escapeHtml(prod.c || "#1d1d22")};"></span>
+            <span class="hint">${escapeHtml(prod.c || "")}</span>
+          </div>
+          <div style="font-weight:700; color:#111827;">${formatPrice(prod.p)}</div>
+        `;
+
+        const msg = encodeURIComponent(`ສະບາຍດີ ຂ້ອຍສົນໃຈສິນຄ້າ: ${prod.n} (${formatPrice(prod.p)})`);
+        const waLink = document.createElement("a");
+        waLink.className = "wa-btn";
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.href = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : "#";
+        waLink.textContent = "ສັ່ງຊື້ຜ່ານ WhatsApp";
+
+        body.append(info, waLink);
+        card.append(imgWrap, body);
+        el.shopGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    el.brandInput.addEventListener("input", (e) => {
+      state.brand = e.target.value;
+      el.headerBrand.textContent = state.brand || "ຮ້ານຄ້າ";
+    });
+
+    el.phoneInput.addEventListener("input", (e) => {
+      state.phone = e.target.value;
+    });
+
+    el.addProductBtn.addEventListener("click", () => {
+      state.products.unshift({
+        n: "ສິນຄ້າໃໝ່",
+        p: 120000,
+        c: "#1d1d22",
+        images: []
+      });
+      render();
+    });
+
+    el.toggleModeBtn.addEventListener("click", () => {
+      isAdmin = !isAdmin;
+      render();
+    });
+
+    el.downloadJsonBtn.addEventListener("click", () => {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    loadInitialData();
+  </script>
 </body>
 </html>
