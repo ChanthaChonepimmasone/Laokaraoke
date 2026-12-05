@@ -50,6 +50,16 @@
       font-weight: 700;
       margin: 0;
     }
+    .notice-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
@@ -229,6 +239,15 @@
       vertical-align: middle;
       margin-right: 6px;
     }
+    .preorder-tag {
+      font-size: 0.8rem;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: inline-block;
+    }
     .wa-btn {
       display: inline-block;
       text-align: center;
@@ -287,12 +306,14 @@
 
     <!-- ສ່ວນສະແດງໜ້າຮ້ານໃຫ້ລູກຄ້າເບິ່ງ -->
     <section id="shopSection">
+      <div class="notice-banner">
+        <strong>📌 ໝາຍເຫດການສັ່ງຊື້:</strong> ເສື້ອທຸກໂຕເປັນງານສັ່ງພິມຕາມອໍເດີ້ (Pre-order / Made to order). ຫຼັງຈາກສັ່ງຊື້ ແລະ ຢືນຢັນການຊຳລະແລ້ວ ທາງຮ້ານຈະດຳເນີນການສະກີນລາຍໃຫ້ໃໝ່ ໃຊ້ເວລາຜະລິດ ແລະ ລໍຖ້າ <strong>ບໍ່ເກີນ 3 ມື້</strong> ກ່ອນຈັດສົ່ງ.
+      </div>
       <div id="shopGrid" class="shop-grid"></div>
     </section>
   </main>
 
   <script>
-    // ປ່ຽນ PIN ນີ້ໄດ້ຕາມຕ້ອງການ (ເວລາເປີດ ?admin=1 ຈະຖາມ PIN ກ່ອນ)
     const ADMIN_PIN = "1234";
 
     const DEFAULT_DATA = {
@@ -585,9 +606,10 @@
             <span class="hint">${escapeHtml(prod.c || "")}</span>
           </div>
           <div style="font-weight:700; color:#111827;">${formatPrice(prod.p)}</div>
+          <div class="preorder-tag">ສັ່ງພິມຕາມອໍເດີ້ • ລໍຖ້າບໍ່ເກີນ 3 ມື້</div>
         `;
 
-        const msg = encodeURIComponent(`ສະບາຍດີ ຂ້ອຍສົນໃຈສິນຄ້າ: ${prod.n} (${formatPrice(prod.p)})`);
+        const msg = encodeURIComponent(`ສະບາຍດີ ຂ້ອຍສົນໃຈສັ່ງພິມສິນຄ້າ: ${prod.n} (${formatPrice(prod.p)})`);
         const waLink = document.createElement("a");
         waLink.className = "wa-btn";
         waLink.target = "_blank";
