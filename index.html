@@ -245,14 +245,14 @@
       color: var(--muted);
       margin-top: 6px;
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <h1 class="brand-title" id="headerBrand">ກຳລັງໂຫຼດ...</h1>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div id="adminControls" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn" id="toggleModeBtn">ໂໝດແກ້ໄຂ (Admin)</button>
         <button class="btn btn-accent" id="downloadJsonBtn">ດາວໂຫຼດ products.json</button>
       </div>
@@ -292,6 +292,9 @@
   </main>
 
   <script>
+    // ປ່ຽນ PIN ນີ້ໄດ້ຕາມຕ້ອງການ (ເວລາເປີດ ?admin=1 ຈະຖາມ PIN ກ່ອນ)
+    const ADMIN_PIN = "1234";
+
     const DEFAULT_DATA = {
       brand: "ແບຣນເສື້ອຂອງຂ້ອຍ",
       phone: "8562029988148",
@@ -300,9 +303,11 @@
 
     let state = structuredClone(DEFAULT_DATA);
     let isAdmin = false;
+    let hasAdminAccess = false;
 
     const el = {
       headerBrand: document.getElementById("headerBrand"),
+      adminControls: document.getElementById("adminControls"),
       toggleModeBtn: document.getElementById("toggleModeBtn"),
       downloadJsonBtn: document.getElementById("downloadJsonBtn"),
       adminSection: document.getElementById("adminSection"),
@@ -315,7 +320,20 @@
       shopGrid: document.getElementById("shopGrid")
     };
 
-    // ກວດສອບວ່າ URL ຂອງຮູບປອດໄພສຳລັບຄົນອື່ນເບິ່ງບໍ່ (ບໍ່ແມ່ນ /_blob/ ຫຼື blob:)
+    function checkUrlAdminAccess() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        const entered = prompt("ໃສ່ລະຫັດ PIN ສຳລັບແອັດມິນ:");
+        if (entered === ADMIN_PIN) {
+          hasAdminAccess = true;
+          isAdmin = true;
+          el.adminControls.classList.remove("hidden");
+        } else if (entered !== null) {
+          alert("ລະຫັດ PIN ບໍ່ຖືກຕ້ອງ");
+        }
+      }
+    }
+
     function sanitizeImageUrl(url) {
       if (!url || typeof url !== "string") return "";
       const trimmed = url.trim();
@@ -325,7 +343,6 @@
       return trimmed;
     }
 
-    // ປັບຂະໜາດ ແລະ ບີບອັດຮູບເປັນ Base64 JPEG ເພື່ອບໍ່ໃຫ້ໄຟລ໌ JSON ໃຫຍ່ເກີນໄປ
     function fileToCompressedDataUrl(file, maxWidth = 900, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -375,6 +392,7 @@
       } catch (err) {
         console.warn("ໂຫຼດ products.json ບໍ່ໄດ້, ໃຊ້ຄ່າເລີ່ມຕົ້ນ:", err);
       }
+      checkUrlAdminAccess();
       render();
     }
 
@@ -390,11 +408,12 @@
       el.phoneInput.value = state.phone;
       el.productCount.textContent = state.products.length;
 
-      el.adminSection.classList.toggle("hidden", !isAdmin);
-      el.shopSection.classList.toggle("hidden", isAdmin);
-      el.toggleModeBtn.textContent = isAdmin ? "ກັບໄປໜ້າຮ້ານ" : "ໂໝດແກ້ໄຂ (Admin)";
+      const showAdmin = hasAdminAccess && isAdmin;
+      el.adminSection.classList.toggle("hidden", !showAdmin);
+      el.shopSection.classList.toggle("hidden", showAdmin);
+      el.toggleModeBtn.textContent = showAdmin ? "ກັບໄປໜ້າຮ້ານ" : "ໂໝດແກ້ໄຂ (Admin)";
 
-      if (isAdmin) {
+      if (showAdmin) {
         renderAdminProducts();
       } else {
         renderShopProducts();
@@ -610,11 +629,13 @@
     });
 
     el.toggleModeBtn.addEventListener("click", () => {
+      if (!hasAdminAccess) return;
       isAdmin = !isAdmin;
       render();
     });
 
     el.downloadJsonBtn.addEventListener("click", () => {
+      if (!hasAdminAccess) return;
       const dataStr = JSON.stringify(state, null, 2);
       const blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
