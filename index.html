@@ -173,6 +173,7 @@
       flex-direction: column;
     }
     .shop-img-wrap {
+      position: relative;
       aspect-ratio: 1 / 1;
       background: #f3f4f6;
       display: flex;
@@ -184,6 +185,32 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+    .img-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .img-prev { left: 8px; }
+    .img-next { right: 8px; }
+    .img-counter {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     .shop-body {
       padding: 14px;
@@ -484,11 +511,46 @@
         imgWrap.className = "shop-img-wrap";
 
         const validImgs = (prod.images || []).map(sanitizeImageUrl).filter(Boolean);
+        let currentIdx = 0;
+
         if (validImgs.length > 0) {
           const img = document.createElement("img");
           img.src = validImgs[0];
           img.alt = prod.n;
           imgWrap.appendChild(img);
+
+          if (validImgs.length > 1) {
+            const counter = document.createElement("span");
+            counter.className = "img-counter";
+            counter.textContent = `1 / ${validImgs.length}`;
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "img-nav-btn img-prev";
+            prevBtn.textContent = "‹";
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "img-nav-btn img-next";
+            nextBtn.textContent = "›";
+
+            const updateImg = () => {
+              img.src = validImgs[currentIdx];
+              counter.textContent = `${currentIdx + 1} / ${validImgs.length}`;
+            };
+
+            prevBtn.addEventListener("click", () => {
+              currentIdx = (currentIdx - 1 + validImgs.length) % validImgs.length;
+              updateImg();
+            });
+
+            nextBtn.addEventListener("click", () => {
+              currentIdx = (currentIdx + 1) % validImgs.length;
+              updateImg();
+            });
+
+            imgWrap.append(prevBtn, nextBtn, counter);
+          }
         } else {
           imgWrap.innerHTML = `<span class="hint">ຍັງບໍ່ມີຮູບພາບ</span>`;
         }
