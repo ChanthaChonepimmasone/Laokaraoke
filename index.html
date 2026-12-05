@@ -129,12 +129,12 @@
     }
     .product-row {
       display: grid;
-      grid-template-columns: 1fr 140px 64px auto;
+      grid-template-columns: 120px 1fr 140px 64px auto;
       gap: 10px;
       align-items: center;
       margin-bottom: 10px;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 780px) {
       .product-row { grid-template-columns: 1fr 1fr; }
     }
     .thumbs {
@@ -229,6 +229,16 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+    }
+    .id-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
     }
     .color-dot {
       display: inline-block;
@@ -341,6 +351,10 @@
       shopGrid: document.getElementById("shopGrid")
     };
 
+    function generateShirtId(index) {
+      return "SH-" + String(index + 1).padStart(3, "0");
+    }
+
     function checkUrlAdminAccess() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("admin") === "1") {
@@ -399,7 +413,8 @@
             brand: json.brand || DEFAULT_DATA.brand,
             phone: json.phone || DEFAULT_DATA.phone,
             products: Array.isArray(json.products)
-              ? json.products.map((p) => ({
+              ? json.products.map((p, i) => ({
+                  id: p.id || generateShirtId(i),
                   n: p.n || "ສິນຄ້າໃໝ່",
                   p: Number(p.p) || 0,
                   c: p.c || "#1d1d22",
@@ -444,11 +459,24 @@
     function renderAdminProducts() {
       el.adminProductsList.innerHTML = "";
       state.products.forEach((prod, idx) => {
+        if (!prod.id) {
+          prod.id = generateShirtId(idx);
+        }
+
         const card = document.createElement("div");
         card.className = "product-edit-card";
 
         const row = document.createElement("div");
         row.className = "product-row";
+
+        const idInput = document.createElement("input");
+        idInput.type = "text";
+        idInput.value = prod.id;
+        idInput.placeholder = "ID ເສື້ອ";
+        idInput.title = "ລະຫັດ ID ເສື້ອ";
+        idInput.addEventListener("input", (e) => {
+          state.products[idx].id = e.target.value;
+        });
 
         const nameInput = document.createElement("input");
         nameInput.type = "text";
@@ -482,7 +510,7 @@
           render();
         });
 
-        row.append(nameInput, priceInput, colorInput, delBtn);
+        row.append(idInput, nameInput, priceInput, colorInput, delBtn);
 
         const uploadLabel = document.createElement("label");
         uploadLabel.textContent = "ເພີ່ມຮູບພາບສິນຄ້າ (ເລືອກໄດ້ຫຼາຍຮູບ):";
@@ -514,7 +542,7 @@
 
           const img = document.createElement("img");
           img.src = imgSrc;
-          img.alt = prod.n;
+          img.alt = `${prod.id || ""} - ${prod.n}`;
 
           const rmBtn = document.createElement("button");
           rmBtn.type = "button";
@@ -543,7 +571,8 @@
 
       const cleanPhone = String(state.phone || "").replace(/\D/g, "");
 
-      state.products.forEach((prod) => {
+      state.products.forEach((prod, idx) => {
+        const shirtId = prod.id || generateShirtId(idx);
         const card = document.createElement("div");
         card.className = "shop-card";
 
@@ -556,7 +585,7 @@
         if (validImgs.length > 0) {
           const img = document.createElement("img");
           img.src = validImgs[0];
-          img.alt = prod.n;
+          img.alt = `${shirtId} - ${prod.n}`;
           imgWrap.appendChild(img);
 
           if (validImgs.length > 1) {
@@ -600,6 +629,7 @@
 
         const info = document.createElement("div");
         info.innerHTML = `
+          <div class="id-badge">ID: ${escapeHtml(shirtId)}</div>
           <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px;">${escapeHtml(prod.n)}</div>
           <div style="margin-bottom:6px;">
             <span class="color-dot" style="background:${escapeHtml(prod.c || "#1d1d22")};"></span>
@@ -609,7 +639,7 @@
           <div class="preorder-tag">ສັ່ງພິມຕາມອໍເດີ້ • ລໍຖ້າບໍ່ເກີນ 3 ມື້</div>
         `;
 
-        const msg = encodeURIComponent(`ສະບາຍດີ ຂ້ອຍສົນໃຈສັ່ງພິມສິນຄ້າ: ${prod.n} (${formatPrice(prod.p)})`);
+        const msg = encodeURIComponent(`ສະບາຍດີ ຂ້ອຍສົນໃຈສັ່ງພິມສິນຄ້າ [ID: ${shirtId}]: ${prod.n} (${formatPrice(prod.p)})`);
         const waLink = document.createElement("a");
         waLink.className = "wa-btn";
         waLink.target = "_blank";
@@ -641,7 +671,9 @@
     });
 
     el.addProductBtn.addEventListener("click", () => {
+      const nextNum = state.products.length + 1;
       state.products.unshift({
+        id: "SH-" + String(nextNum).padStart(3, "0"),
         n: "ສິນຄ້າໃໝ່",
         p: 120000,
         c: "#1d1d22",
